@@ -39,6 +39,7 @@ input{width:100%;font:inherit;font-size:18px;padding:11px 14px;border:3px solid 
 .miss{padding-left:20px}.miss li{margin-bottom:6px}
 @media(max-width:860px){body{padding-left:10px;padding-right:10px}h1{font-size:21px}.chip{font-size:13px;padding:3px 9px}
 .playing header .row,.playing #legend,.playing #road{display:none}
+.playing #myrank{display:none}
 .playing #panel{order:-1;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px}
 .playing .flag{max-width:130px;margin-bottom:8px}.playing h2{font-size:18px}.playing button{padding:9px 12px}
 .typing .scroll{max-height:30vh}}
@@ -50,7 +51,7 @@ input{width:100%;font:inherit;font-size:18px;padding:11px 14px;border:3px solid 
 </style>
 <div class="wrap">
 <div id="splash"><svg viewBox="0 0 600 440" role="img" aria-label="Rey terbang naik pesawat mengelilingi bumi"><g id="globe"><circle cx="300" cy="220" r="125" fill="#3bb4f2" stroke="#fff" stroke-width="8"/><path fill="#5fd068" transform="translate(148 76) scale(.76)" d="M70 120Q100 60 160 48Q175 75 140 90Q135 120 105 125Q95 155 70 150ZM300 90Q345 130 352 190Q325 200 318 170Q290 160 300 130ZM50 220Q85 215 95 250Q90 285 75 290Q55 260 50 220Z"/></g><g id="plane"><g id="craft"><path fill="#ff5d8f" d="M-70 8L-92 -34L-64 -30L-40 0Z"/><ellipse cx="0" cy="12" rx="76" ry="24" fill="#ff8a3d" stroke="#c2410c" stroke-width="4"/><circle cx="34" cy="12" r="7" fill="#7fdbe8"/><circle cx="54" cy="12" r="6" fill="#7fdbe8"/></g><g transform="translate(-50 -88) scale(.25)"><path fill="#2f7de1" d="M95 372Q100 280 165 265H235Q300 280 305 372Q200 415 95 372Z"/><circle cx="200" cy="340" r="33" fill="#fff"/><text x="200" y="356" text-anchor="middle" font-size="46" font-weight="700" fill="#e8467c">R</text><ellipse cx="100" cy="185" rx="22" ry="30" fill="#e8b38a"/><ellipse cx="300" cy="185" rx="22" ry="30" fill="#e8b38a"/><ellipse cx="100" cy="187" rx="10" ry="16" fill="#d8976f"/><ellipse cx="300" cy="187" rx="10" ry="16" fill="#d8976f"/><path fill="#f3c6a0" d="M200 55C278 55 302 120 300 180C303 250 260 285 200 285C140 285 97 250 100 180C98 120 122 55 200 55Z"/><path fill="#111" d="M164 100C158 75 160 55 170 38L180 52L188 22L198 45L212 14L217 46L234 28L231 55L246 48C242 68 240 85 236 100C218 90 184 90 164 100Z"/><path fill="none" stroke="#5a3a2a" stroke-width="5" stroke-linecap="round" d="M135 147Q155 137 175 147M225 147Q245 137 265 147"/><circle cx="155" cy="180" r="23" fill="#fff"/><circle cx="245" cy="180" r="23" fill="#fff"/><circle cx="157" cy="182" r="18" fill="#21140f"/><circle cx="243" cy="182" r="18" fill="#21140f"/><circle cx="164" cy="175" r="6" fill="#fff"/><circle cx="250" cy="175" r="6" fill="#fff"/><ellipse cx="130" cy="220" rx="20" ry="13" fill="#f28b82" opacity=".5"/><ellipse cx="270" cy="220" rx="20" ry="13" fill="#f28b82" opacity=".5"/><path fill="none" stroke="#c48661" stroke-width="5" stroke-linecap="round" d="M188 213Q200 223 212 213"/><path fill="#9a4540" d="M178 241Q200 236 222 241Q215 266 200 266Q185 266 178 241Z"/><ellipse cx="200" cy="258" rx="10" ry="6" fill="#ee8a8f"/></g><g id="wing"><path fill="#ffc93c" d="M-28 14L14 14L-24 58L-46 56Z"/></g></g></svg><p>Ayo, taklukkan dunia bersama Rey!</p><div class="row" style="justify-content:center"><button id="skip" class="leaf" style="font-size:22px;padding:14px 40px">Mulai ➜</button><button id="music">🎵 Putar musik</button></div></div>
-<div id="app" hidden><header><div class="brand"><svg viewBox="40 0 320 385" role="img" aria-label="Logo Rey"><path fill="#2f7de1" d="M95 372Q100 280 165 265H235Q300 280 305 372Q200 415 95 372Z"/><circle cx="200" cy="340" r="33" fill="#fff"/><text x="200" y="356" text-anchor="middle" font-size="46" font-weight="700" fill="#e8467c">R</text><ellipse cx="100" cy="185" rx="22" ry="30" fill="#e8b38a"/><ellipse cx="300" cy="185" rx="22" ry="30" fill="#e8b38a"/><ellipse cx="100" cy="187" rx="10" ry="16" fill="#d8976f"/><ellipse cx="300" cy="187" rx="10" ry="16" fill="#d8976f"/><path fill="#f3c6a0" d="M200 55C278 55 302 120 300 180C303 250 260 285 200 285C140 285 97 250 100 180C98 120 122 55 200 55Z"/><path fill="#111" d="M164 100C158 75 160 55 170 38L180 52L188 22L198 45L212 14L217 46L234 28L231 55L246 48C242 68 240 85 236 100C218 90 184 90 164 100Z"/><path fill="none" stroke="#5a3a2a" stroke-width="5" stroke-linecap="round" d="M135 147Q155 137 175 147M225 147Q245 137 265 147"/><circle cx="155" cy="180" r="23" fill="#fff"/><circle cx="245" cy="180" r="23" fill="#fff"/><circle cx="157" cy="182" r="18" fill="#21140f"/><circle cx="243" cy="182" r="18" fill="#21140f"/><circle cx="164" cy="175" r="6" fill="#fff"/><circle cx="250" cy="175" r="6" fill="#fff"/><ellipse cx="130" cy="220" rx="20" ry="13" fill="#f28b82" opacity=".5"/><ellipse cx="270" cy="220" rx="20" ry="13" fill="#f28b82" opacity=".5"/><path fill="none" stroke="#c48661" stroke-width="5" stroke-linecap="round" d="M188 213Q200 223 212 213"/><path fill="#9a4540" d="M178 241Q200 236 222 241Q215 266 200 266Q185 266 178 241Z"/><ellipse cx="200" cy="258" rx="10" ry="6" fill="#ee8a8f"/></svg><h1>REY Sang Penakluk Dunia</h1></div><div class="row" id="stats"></div></header>
+<div id="app" hidden><header><div class="brand"><svg viewBox="40 0 320 385" role="img" aria-label="Logo Rey"><path fill="#2f7de1" d="M95 372Q100 280 165 265H235Q300 280 305 372Q200 415 95 372Z"/><circle cx="200" cy="340" r="33" fill="#fff"/><text x="200" y="356" text-anchor="middle" font-size="46" font-weight="700" fill="#e8467c">R</text><ellipse cx="100" cy="185" rx="22" ry="30" fill="#e8b38a"/><ellipse cx="300" cy="185" rx="22" ry="30" fill="#e8b38a"/><ellipse cx="100" cy="187" rx="10" ry="16" fill="#d8976f"/><ellipse cx="300" cy="187" rx="10" ry="16" fill="#d8976f"/><path fill="#f3c6a0" d="M200 55C278 55 302 120 300 180C303 250 260 285 200 285C140 285 97 250 100 180C98 120 122 55 200 55Z"/><path fill="#111" d="M164 100C158 75 160 55 170 38L180 52L188 22L198 45L212 14L217 46L234 28L231 55L246 48C242 68 240 85 236 100C218 90 184 90 164 100Z"/><path fill="none" stroke="#5a3a2a" stroke-width="5" stroke-linecap="round" d="M135 147Q155 137 175 147M225 147Q245 137 265 147"/><circle cx="155" cy="180" r="23" fill="#fff"/><circle cx="245" cy="180" r="23" fill="#fff"/><circle cx="157" cy="182" r="18" fill="#21140f"/><circle cx="243" cy="182" r="18" fill="#21140f"/><circle cx="164" cy="175" r="6" fill="#fff"/><circle cx="250" cy="175" r="6" fill="#fff"/><ellipse cx="130" cy="220" rx="20" ry="13" fill="#f28b82" opacity=".5"/><ellipse cx="270" cy="220" rx="20" ry="13" fill="#f28b82" opacity=".5"/><path fill="none" stroke="#c48661" stroke-width="5" stroke-linecap="round" d="M188 213Q200 223 212 213"/><path fill="#9a4540" d="M178 241Q200 236 222 241Q215 266 200 266Q185 266 178 241Z"/><ellipse cx="200" cy="258" rx="10" ry="6" fill="#ee8a8f"/></svg><h1>REY Sang Penakluk Dunia</h1></div><div class="row" id="stats"></div><div class="note" id="myrank">Memuat rankingmu…</div></header>
 <main><div><div class="map"><div class="zoom"><button id="zout" aria-label="Perkecil peta">－</button><button id="zin" aria-label="Perbesar peta">＋</button></div><div class="scroll"><div id="map"></div></div></div><div class="list" id="legend"></div><div class="list path" id="road"></div></div><section class="panel" id="panel"></section></main>
 </div></div>
 <script>
@@ -71,7 +72,7 @@ const WAIT=[1,3,7,30];
 let G=null,ac;
 function beep(notes){if(S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}}
 function rank(){if(S.won)return'Penakluk Kawasan';const n=stars();return n>=22?'Navigator':n>=10?'Penjelajah':'Pemula'}
-function stats(){$('stats').innerHTML=`<span class="chip">🎖️ ${rank()}</span><span class="chip">⭐ ${stars()}/33</span><span class="chip">✨ ${S.xp} XP</span><span class="chip">🔥 Combo terbaik ${S.best}</span><button id="mute" aria-pressed="${S.mute}">${S.mute?'🔇 Bisu':'🔊 Suara'}</button>`;$('mute').onclick=()=>{S.mute=!S.mute;save();stats()}}
+function stats(){$('stats').innerHTML=`<span class="chip">🎖️ ${rank()}</span><span class="chip">⭐ ${stars()}/33</span><button id="mute" aria-pressed="${S.mute}">${S.mute?'🔇 Bisu':'🔊 Suara'}</button>`;$('mute').onclick=()=>{S.mute=!S.mute;save();stats()}}
 const COL=['#ff8fab','#ffb347','#ffe066','#8ce99a','#63e6be','#74c0fc','#b197fc','#f783ac','#ffa94d','#c0eb75','#66d9e8'];
 function paint(){
  ids.forEach((c,i)=>{const n=Object.keys(M).filter(m=>has(c,m)).length,reb=rebels().includes(c);
@@ -94,10 +95,10 @@ function home(m){
  for(const k in M){const n=ids.filter(c=>has(c,k)).length;h+=`<button class="go ${M[k][2]}" data-g="${k}">${M[k][0]} Latih ${M[k][1]} · ⭐ ${n}/11</button>`}
  h+=`<button class="go sun" id="rankbtn">🥇 Ranking pemain</button>`;
  h+=`<div class="row"><button id="type" aria-pressed="${S.type}">Latihan: ${S.type?'⌨️ Ketik':'🔘 Pilihan ganda / klik'}</button><button id="reset">Ulang dari awal</button></div>`;
- $('panel').innerHTML=h;
+ $('panel').innerHTML=h;window.reyMine?.();
  $('panel').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>start(b.dataset.g));
  $('type').onclick=()=>{S.type=!S.type;save();home()};
- let sure=false;$('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Yakin hapus progres? Klik lagi';return}S={star:{},won:false,due:{},lvl:0,xp:0,mute:S.mute,type:false,best:0,rec:null};save();home()};
+ let sure=false;$('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Yakin hapus progres? Klik lagi';return}S={owner:S.owner,star:{},won:false,due:{},lvl:0,xp:0,mute:S.mute,type:false,best:0,rec:null};save();home()};
 }
 const clock=t=>{const s=Math.round(t/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 let flash={},timers={},tick;
@@ -143,7 +144,7 @@ const IKN=' (Nusantara ditetapkan lewat UU, tetapi Keppres pemindahannya belum t
 function judge(ok,typed){
  if(G.done)return;G.done=true;
  const x=G.q[G.i],c=C[x.c],ans=x.m==='cap'?c.k:c.n,boss=G.kind==='boss';
- if(ok){G.combo++;G.right++;S.xp+=10+Math.min(G.combo,10);S.best=Math.max(S.best,G.combo);beep(G.combo%5===0?[523,659,784,1047]:[660,880])}
+ if(ok){G.combo++;G.right++;beep(G.combo%5===0?[523,659,784,1047]:[660,880])}
  else{G.combo=0;G.wrong.add(x.c+x.m);beep([220,165])}
  save();
  if(boss){
@@ -213,6 +214,7 @@ function intro(){
 }
 home();intro();
 </script>
+<div id="gate" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:#dff8fb;color:#222;text-align:center;overflow:auto"><div id="gatebox" style="max-width:340px;width:100%">Memuat… (perlu internet)</div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -222,6 +224,39 @@ const auth=getAuth(app),db=getFirestore(app),NICK='rey-nama';
 const el=i=>document.getElementById(i);
 const clean=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nick=()=>{try{return localStorage.getItem(NICK)||''}catch(e){return ''}};
+function gate(){
+ const g=el('gate'),u=auth.currentUser;
+ if(u&&nick()){g.hidden=true;return}
+ g.hidden=false;
+ el('gatebox').innerHTML='<h2>REY Sang Penakluk Dunia</h2>'+(note?`<p>${clean(note)}</p>`:'')+
+  (u?'<p>Isi nama panggilan untuk ranking.</p><p><input id="gatenick" maxlength="20" placeholder="Nama panggilan"></p><button id="gatesave" class="go grape">Mulai main</button><button id="logout">Ganti akun</button>'
+    :'<p>Login dulu untuk mulai bermain.</p><button id="login" class="go grape">Login Google</button>');
+}
+// progres dipisah per akun di perangkat yang sama
+function swap(uid){
+ if(S.owner===uid)return;
+ if(S.owner){
+  try{
+   localStorage.setItem(KEY+':'+S.owner,JSON.stringify(S));
+   Object.assign(S,{star:{},won:false,due:{},lvl:0,type:false,rec:null},JSON.parse(localStorage.getItem(KEY+':'+uid)||'{}'));
+   localStorage.removeItem(NICK);
+  }catch(e){}
+ }
+ S.owner=uid;save();
+}
+async function mine(){
+ const u=auth.currentUser;
+ if(!u||!el('myrank'))return;
+ let t;
+ try{
+  const q=await getDocs(query(collection(db,'ranking'),orderBy('skor','desc'),limit(500)));
+  const rows=q.docs.map(d=>({id:d.id,...d.data()})).sort(better);
+  const i=rows.findIndex(r=>r.id===u.uid),r=rows[i];
+  t=r?`🏅 <b>${clean(r.nama)}</b>, peringkatmu <b>#${i+1}</b> dari ${rows.length} pemain<br>${Number(r.skor)}/33 · ${clock(r.waktu)}`:`🏅 <b>${clean(nick())}</b>, kamu belum punya ranking. Ikuti Ujian dulu.`;
+ }catch(e){console.error(e);t='Ranking belum bisa dimuat.'}
+ const box=el('myrank');if(box)box.innerHTML=t;
+}
+window.reyMine=mine;
 const better=(a,b)=>b.wilayah-a.wilayah||b.skor-a.skor||a.waktu-b.waktu;
 let note='';
 async function send(){
@@ -234,7 +269,7 @@ async function send(){
   await setDoc(ref,me);note='';
  }catch(e){console.error(e);note='Skor gagal disimpan ('+(e.code||e.message)+').'}
 }
-window.reySend=send;
+window.reySend=async()=>{await send();mine()};
 async function show(){
  el('panel').innerHTML='<h2>🥇 Ranking</h2><p>Memuat…</p>';
  let list='';
@@ -253,16 +288,24 @@ document.addEventListener('click',async e=>{
  const id=e.target.closest('button')?.id;
  if(id==='rankbtn')show();
  if(id==='rankback')home();
- if(id==='login'){try{await signInWithPopup(auth,new GoogleAuthProvider());note='';await send()}catch(x){note='Login gagal ('+(x.code||x.message)+').'}show()}
- if(id==='logout'){await signOut(auth);show()}
- if(id==='savenick'){
-  const n=el('nick').value.trim().slice(0,20);
-  if(!n){note='Isi nama panggilan dulu.';return show()}
+ if(id==='login'){try{note='';await signInWithPopup(auth,new GoogleAuthProvider())}catch(x){note='Login gagal ('+(x.code||x.message)+').';gate()}}
+ if(id==='logout'){await signOut(auth)}
+ if(id==='savenick'||id==='gatesave'){
+  const n=el(id==='gatesave'?'gatenick':'nick').value.trim().slice(0,20);
+  if(!n){note='Isi nama panggilan dulu.';return id==='gatesave'?gate():show()}
   try{localStorage.setItem(NICK,n)}catch(x){}
-  note='';await send();show();
+  note='';await send();
+  if(id==='gatesave'){gate();home()}else show();
  }
 });
-onAuthStateChanged(auth,()=>{send();if(el('rankback'))show()});
+onAuthStateChanged(auth,async u=>{
+ if(u){
+  swap(u.uid);
+  if(!nick()){try{const d=await getDoc(doc(db,'ranking',u.uid));if(d.exists())localStorage.setItem(NICK,d.data().nama)}catch(e){}}
+ }
+ gate();
+ if(u&&nick()){await send();home()}
+});
 </script>
 
 </body></html>
