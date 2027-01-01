@@ -9,65 +9,77 @@ body{margin:0;background:#17324d;font-family:Fredoka,"Trebuchet MS",sans-serif;d
 #hint{position:absolute;top:3%;left:10%;right:10%;background:#fffd;color:#17324d;border-radius:20px;padding:8px;font-size:clamp(15px,2.6vw,26px)}
 #btn{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font:700 26px Fredoka,"Trebuchet MS",sans-serif;border:0;border-radius:20px;padding:12px 34px;background:#ffd95c;box-shadow:0 6px 0 #0005;cursor:pointer}
 a{position:fixed;left:10px;bottom:8px;color:#fff}
-</style></head><body><div id="box"><svg id="s" viewBox="0 0 800 420"></svg><div id="hint">Ayo lihat cerita Rey</div><button id="btn">▶ Lihat cerita</button></div><a href="../">🏝️ Pulau Rey</a>
+#again{position:absolute;right:2%;top:18%;font:700 18px Fredoka,sans-serif;border:0;border-radius:14px;padding:8px 14px;cursor:pointer}#again[hidden]{display:none}
+</style></head><body><div id="box"><svg id="s" viewBox="0 0 800 420"></svg><div id="hint">Ayo lihat cerita Rey</div><button id="again" hidden>🔁 Dengar lagi</button><button id="btn">▶ Lihat cerita</button></div><a href="../">🏝️ Pulau Rey</a>
 <script>
 const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
-const F=[262,294,330,392,440],COL=['#ff7b7b','#ffb454','#ffe45c','#8fe388','#7fc8ff'];
+const N={Do:[262,'#ff7b7b'],Re:[294,'#ffb454'],Mi:[330,'#ffe45c'],Fa:[349,'#b6e86b'],Sol:[392,'#5fd6a0'],La:[440,'#7fc8ff'],Si:[494,'#b79cff'],'Do²':[523,'#ff9ad0']};
+// [cerita, langit, tanah, hiasan, benda, jenis, nada/perkusi, teman]
+const S=[
+['Kepiting kehilangan nyanyiannya di pantai.','#9bdcf2','#f4d68c','🌴','🐚','cari','Do Mi La','🦀'],
+['Jamur hutan lupa lagunya. Bantu mereka!','#bfe8b0','#4f9d5a','🌳','🍄','lagu','Do Mi La','🐿️'],
+['Monyet gunung ingin menabuh lagi.','#f7c59f','#b98a5c','⛰️','🥁','irama','Genderang','🐵'],
+['Di kolam, katak mencari suaranya.','#a8e0e8','#5b9e7a','🌾','🪷','cari','Do Mi Sol','🐸'],
+['Bunga di taman menunggu dinyanyikan.','#ffd9ea','#7cbf6a','🦋','🌷','lagu','Do Re Mi','🐝'],
+['Di desa, kentongan mendadak diam.','#ffe6a8','#c99a62','🛖','🪵','irama','Kentongan','🐓'],
+['Gua gelap menyimpan gema yang hilang.','#5c5480','#3d3556','🦇','💎','cari','Do Re Mi Fa','🦉'],
+['Naik ke awan! Burung butuh lagunya.','#7db8f0','#ffffff','🌈','☁️','lagu','Mi Fa Sol La','🐦'],
+['Di pesta kampung, ayo goyang marakas!','#ffc2a1','#a8795a','🎪','🪇','irama','Marakas','🐘'],
+['Malam terakhir: nyalakan bintang nada.','#1f2a5c','#35406e','🌙','⭐','lagu','Do Mi Sol Si Do²','🦄']];
 const T=(x,y,s,e,c='')=>`<text class="${c}" x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${e}</text>`;
-const zone=(i,sky,land,deco)=>`<g class="z" id="z${i}"><rect x="${i*800}" width="801" height="420" fill="${sky}"/>${land}${deco}</g>`;
-let shells='',shrooms='';
-[330,480,630].forEach((x,i)=>shells+=`<g class="obj" id="a${i}" data-x="${x}">${T(x,362,64,'🐚')}</g>`);
-[960,1080,1200,1320,1440].forEach((x,i)=>shrooms+=`<g class="obj" id="b${i}" data-x="${x}"><path d="M${x-14} 365v-35h28v35z" fill="#fff3d6"/><path d="M${x-48} 335q48-62 96 0z" fill="${COL[i]}"/></g>`);
-$('s').innerHTML=`<g id="cam">${
-zone(0,'#9bdcf2','<path d="M0 340q400-50 800 0v80H0z" fill="#f4d68c"/><path d="M0 385q100-25 200 0t200 0t200 0t200 0v35H0z" fill="#35a9dc"/>',T(110,340,150,'🌴')+T(680,90,80,'☀️')+T(230,120,48,'🐦','bird')+T(560,160,36,'🐦','bird'))}${
-zone(1,'#bfe8b0','<path d="M800 350q400-60 800 0v70H800z" fill="#4f9d5a"/>',T(860,330,170,'🌳')+T(1180,250,190,'🌳')+T(1530,330,170,'🌳')+T(1330,110,40,'🦋','bird')+shrooms)}${
-zone(2,'#f7c59f','<path d="M1600 420l300-320 150 150 120-110 230 280z" fill="#8a6f9e"/><path d="M1600 350q400-40 800 0v70h-800z" fill="#b98a5c"/>',`<g class="obj" id="d" data-x="2000">${T(2000,365,100,'🥁')}</g>`+T(2230,340,120,'⛺'))}${shells}
-<g id="friends"></g><g id="rey"><g class="body"><path d="M-30 60q0-55 30-55t30 55z" fill="#2f7de1"/><circle cy="42" r="11" fill="#fff"/>${T(0,48,17,'R')}<circle cy="-22" r="36" fill="#f3c6a0"/><path d="M-13-55l3-22 7 10 5-16 5 14 9-8-3 22z" fill="#111"/><circle cx="-13" cy="-22" r="6"/><circle cx="13" cy="-22" r="6"/><path d="M-10-5q10 12 20 0" fill="#9b4440"/><g id="phones" opacity="0"><path d="M-38-24a38 38 0 0 1 76 0" fill="none" stroke="#e8467c" stroke-width="8"/><rect x="-47" y="-36" width="16" height="30" rx="8" fill="#e8467c"/><rect x="31" y="-36" width="16" height="30" rx="8" fill="#e8467c"/></g></g></g></g>`;
-let ac,x=-60,z=0,mode='',seq=[],pos=0,round=0,times=[];
+const REY=`<g id="rey"><g class="body"><path d="M-30 60q0-55 30-55t30 55z" fill="#2f7de1"/><circle cy="42" r="11" fill="#fff"/>${T(0,48,17,'R')}<circle cy="-22" r="36" fill="#f3c6a0"/><path d="M-13-55l3-22 7 10 5-16 5 14 9-8-3 22z" fill="#111"/><circle cx="-13" cy="-22" r="6"/><circle cx="13" cy="-22" r="6"/><path d="M-10-5q10 12 20 0" fill="#9b4440"/><g id="phones" opacity="0"><path d="M-38-24a38 38 0 0 1 76 0" fill="none" stroke="#e8467c" stroke-width="8"/><rect x="-47" y="-36" width="16" height="30" rx="8" fill="#e8467c"/><rect x="31" y="-36" width="16" height="30" rx="8" fill="#e8467c"/></g></g></g>`;
 const hint=t=>$('hint').textContent=t;
 const TEXT={halo:'Halo! Aku butuh bantuanmu. Yuk, main!',cerita:'Nada di pulau hilang. Yuk, kita cari!',dengar:'Dengarkan baik-baik.',giliranmu:'Sekarang giliran kamu!',hebat:'Yeay, kamu hebat!',benar:'Betul sekali!','coba-lagi':'Hampir! Yuk, coba lagi.',jembatan:'Lihat, jembatannya muncul!',teman:'Hore, kita dapat teman baru!',dapat:'Hebat! Kamu dapat alat musik baru!',tamat:'Terima kasih, hutannya ramai lagi!'};
-function say(id){hint(TEXT[id]);return new Promise(done=>{const a=new Audio('../suara/'+id+'.mp3');let u=false;
-const no=()=>{if(!u){u=true;setTimeout(done,2000)}};a.onended=done;a.onerror=no;a.play().catch(no)})}
-function tone(f,len=.5,type='triangle',vol=.3){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start();o.stop(t+len)}
-function pop(id){const e=$(id);e.classList.remove('hit');void e.getBBox();e.classList.add('hit')}
-function move(nx,ny=290){x=nx;$('rey').style.transform=`translate(${nx}px,${ny}px)`;$('rey').classList.add('walk');setTimeout(()=>$('rey').classList.remove('walk'),600)}
-const cam=()=>$('cam').style.transform=`translate(${-z*800}px,0)`;
-const grey=(i,v)=>$('z'+i).classList.toggle('grey',v);
-const boom=()=>tone(110,.35,'sine',.8);
-async function ask(){mode='';pos=0;times=[];await say('dengar');
- if(z===0){tone(F[seq[0]*2],1);await wait(1100);hint('Dekati kerang untuk mendengar. Tekan spasi di kerang yang bunyinya sama!')}
- if(z===1){for(const i of seq){tone(F[i]);pop('b'+i);await wait(700)}await say('giliranmu');hint('Lompati jamur sesuai urutan lagunya!')}
- if(z===2){for(let i=0;i<=seq.length;i++){boom();pop('d');await wait(seq[i]||300)}await say('giliranmu');hint('Dekati genderang, tekan spasi menirukan iramanya!')}
- mode=['shell','shroom','drum'][z]}
-function next(){const r=()=>Math.random();
- seq=z===0?[r()*3|0]:z===1?Array.from({length:round?3:2},()=>r()*5|0):Array.from({length:round?3:2},()=>r()<.5?350:900);return ask()}
-async function good(){mode='';round++;await say(round<3?'benar':'hebat');if(round<3)return next();
- grey(z,false);[0,2,4].forEach((n,i)=>setTimeout(()=>tone(F[n]*2),i*180));
- $('friends').innerHTML+=T(-70-z*55,345,50,['🦀','🐿️','🐵'][z]);await say('teman');follow();
- if(z===2){mode='';for(let i=0;i<3;i++)grey(i,false);await say('tamat');$('btn').textContent='🔁 Main lagi';$('btn').hidden=false;return}
- await say('jembatan');z++;round=0;cam();move(z*800+150);follow();await wait(1000);next()}
-const follow=()=>$('friends').style.transform=`translate(${x}px,0)`;
-async function bad(){mode='';await say('coba-lagi');ask()}
-function act(){
- if(mode==='shell'){const i=[330,480,630].findIndex(v=>Math.abs(v-x)<60);if(i<0)return;pop('a'+i);tone(F[i*2]);i===seq[0]?good():bad()}
- if(mode==='drum'){if(Math.abs(x-2000)>90)return move(1930);boom();pop('d');times.push(Date.now());
-  if(times.length>seq.length){const ok=seq.every((g,i)=>(times[i+1]-times[i]>600)===(g>600));ok?good():bad()}}}
-function hop(i){move(960+i*120,250);pop('b'+i);tone(F[i]);if(mode!=='shroom')return;if(i!==seq[pos])return bad();if(++pos===seq.length)good()}
-let near=-1;
-function walk(nx){move(Math.max(z*800+50,Math.min(z*800+750,nx)));if(z===0){const i=[330,480,630].findIndex(v=>Math.abs(v-x)<60);if(i>=0&&i!==near&&mode==='shell'){tone(F[i*2]);pop('a'+i)}near=i}}
-$('s').onclick=e=>{if(!mode)return;const o=e.target.closest('.obj');if(o){if(mode==='shroom'&&o.id[0]==='b')return hop(+o.id[1]);if(mode==='drum'&&o.id==='d'){if(Math.abs(x-2000)>90)move(1930);else act();return}
-  if(mode==='shell'&&o.id[0]==='a'){if(near===+o.id[1])act();else walk(+o.dataset.x);return}}
- const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('s').getScreenCTM().inverse());walk(p.x+z*800)};
-addEventListener('keydown',e=>{if(!mode||e.repeat)return;if(e.code==='Space'){e.preventDefault();act()}
- if(mode==='shroom'&&e.key>='1'&&e.key<='5')hop(e.key-1);if(e.key==='ArrowLeft')walk(x-75);if(e.key==='ArrowRight')walk(x+75)});
-async function intro(){z=round=0;cam();$('friends').innerHTML='';$('phones').setAttribute('opacity',0);move(-60);[0,1,2].forEach(i=>grey(i,false));$('s').classList.remove('mute');
- hint('Pulau Rey ramai sekali…');
- for(let i=0;i<12;i++){tone(1500+Math.random()*900,.12,'sine',.15);if(i%4===0)tone(90,1.2,'sine',.25);await wait(280)}
- [392,330,262].forEach((f,i)=>setTimeout(()=>tone(f,.5,'sawtooth',.15),i*250));[0,1,2].forEach(i=>grey(i,true));$('s').classList.add('mute');hint('…tiba-tiba sunyi.');await wait(2600);
- $('phones').setAttribute('opacity',1);move(180);await wait(700);await say('cerita');$('btn').textContent='Mulai';$('btn').hidden=false}
-let step=0;
+function say(id,text=TEXT[id]){hint(text);return new Promise(done=>{const a=new Audio('../suara/'+id+'.mp3');let u=false;
+const no=()=>{if(u)return;u=true;if(TEXT[id]||!window.speechSynthesis)return setTimeout(done,2000);const v=new SpeechSynthesisUtterance(text);v.lang='id-ID';v.onend=v.onerror=done;speechSynthesis.speak(v);setTimeout(done,6000)};
+a.onended=done;a.onerror=no;a.play().catch(no)})}
+let ac,lv=0,round=0,names=[],seq=[],pos=0,at=0,on=false,times=[];
+function tone(f,len=.6,type='triangle',vol=.3){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start();o.stop(t+len)}
+function noise(){const b=ac.createBuffer(1,ac.sampleRate*.15,ac.sampleRate),d=b.getChannelData(0);d.forEach((_,i)=>d[i]=(Math.random()*2-1)*(1-i/d.length));const n=ac.createBufferSource(),h=ac.createBiquadFilter();n.buffer=b;h.type='highpass';h.frequency.value=5000;n.connect(h).connect(ac.destination);n.start()}
+const beat=()=>{const k=S[lv][6];k==='Marakas'?noise():k==='Kentongan'?tone(700,.12,'square',.25):tone(110,.35,'sine',.8);pop(0)};
+const X=i=>names.length<2?500:230+i*480/(names.length-1);
+function pop(i){const e=$('o'+i);if(!e)return;e.classList.remove('hit');void e.getBBox();e.classList.add('hit')}
+function move(x,y=280){$('rey').style.transform=`translate(${x}px,${y}px)`;$('rey').classList.add('walk');setTimeout(()=>$('rey').classList.remove('walk'),600)}
+const color=v=>$('z').classList.toggle('grey',!v);
+function note(i,show){tone(N[names[i]][0]);if(show)pop(i)}
+function draw(){const[,sky,land,deco,obj,type,list]=S[lv];names=type==='irama'?[list]:list.split(' ');
+ $('s').innerHTML=`<g class="z grey" id="z"><rect width="800" height="420" fill="${sky}"/><path d="M0 345q400-45 800 0v75H0z" fill="${land}"/>${T(80,300,110,deco)}${T(730,130,70,deco)}</g>`
+ +names.map((n,i)=>`<g class="obj" id="o${i}" data-i="${i}">${T(X(i),345,70,obj)}<rect x="${X(i)-38}" y="358" width="76" height="34" rx="17" fill="${N[n]?N[n][1]:'#fff'}"/>${T(X(i),382,n.length>4?14:24,n)}</g>`).join('')
+ +T(400,410,26,S.slice(0,lv).map(a=>a[7]).join(''))+REY;
+ $('phones').setAttribute('opacity',1);move(90)}
+async function scene(){on=false;round=0;$('again').hidden=true;draw();try{localStorage.setItem('nada-lv',lv)}catch(e){}
+ await say('slide'+(lv+1),S[lv][0]);
+ if(S[lv][5]!=='irama'){hint('Kenalan dulu, yuk!');for(let i=0;i<names.length;i++){move(X(i),230);note(i,true);hint('Ini bunyi '+names[i]);await wait(1100)}}
+ next()}
+function next(){const type=S[lv][5],r=n=>Math.random()*n|0;
+ seq=type==='cari'?[r(names.length)]:type==='lagu'?Array.from({length:round?3:2},()=>r(names.length)):Array.from({length:round?3:2},()=>r(2)?900:350);ask()}
+async function ask(){on=false;pos=0;times=[];$('again').hidden=true;move(90);const type=S[lv][5];await say('dengar');
+ if(type==='irama'){for(let i=0;i<=seq.length;i++){beat();await wait(seq[i]||300)}}
+ else for(const i of seq){note(i,type==='lagu'&&round===0);await wait(900)}
+ await say('giliranmu');hint(type==='cari'?'Klik yang bunyinya sama.':type==='lagu'?'Klik sesuai urutan lagunya.':'Tekan spasi atau klik alatnya, tirukan iramanya.');on=true;$('again').hidden=false}
+async function pick(i){if(!on)return;const type=S[lv][5];at=i;move(X(i),230);
+ if(type==='irama'){beat();times.push(Date.now());if(times.length<=seq.length)return;return seq.every((g,k)=>(times[k+1]-times[k]>600)===(g>600))?win():lose()}
+ note(i,true);hint(names[i]);if(i!==seq[pos])return lose();if(++pos===seq.length)win()}
+async function lose(){on=false;await wait(700);await say('coba-lagi');ask()}
+async function win(){on=false;$('again').hidden=true;await wait(700);round++;await say(round<3?'benar':'hebat');if(round<3)return next();
+ color(true);[0,1,2,3].forEach(k=>setTimeout(()=>tone([262,330,392,523][k]),k*160));
+ $('s').insertAdjacentHTML('beforeend',T(400,190,110,S[lv][7]));await say(S[lv][5]==='irama'?'dapat':'teman');await wait(900);
+ if(++lv<S.length){await say('jembatan');return scene()}
+ lv=0;try{localStorage.removeItem('nada-lv')}catch(e){}await say('tamat');hint('Tamat! Pulau Rey bernyanyi lagi.');$('btn').textContent='🔁 Main lagi';$('btn').hidden=false}
+$('s').addEventListener('click',e=>{const o=e.target.closest('.obj');if(o)pick(+o.dataset.i)});
+$('again').onclick=()=>{if(on)ask()};
+addEventListener('keydown',e=>{if(!on||e.repeat)return;const n=names.length;
+ if(e.code==='Space'){e.preventDefault();pick(at%n)}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){at=(at+(e.key==='ArrowLeft'?n-1:1))%n;move(X(at),230)}
+ if(e.key>='1'&&e.key<=String(n))pick(e.key-1)});
+async function intro(){names=[];lv=0;draw();color(true);$('phones').setAttribute('opacity',0);hint('Pulau Rey ramai sekali…');
+ for(let i=0;i<10;i++){tone(1500+Math.random()*900,.12,'sine',.15);if(i%4===0)tone(90,1.2,'sine',.25);await wait(300)}
+ color(false);hint('…tiba-tiba sunyi.');await wait(2500);$('phones').setAttribute('opacity',1);move(400);await say('cerita')}
+let saved=0;try{saved=Math.min(9,+localStorage.getItem('nada-lv')||0)}catch(e){}
+if(saved)$('btn').textContent='▶ Lanjut adegan '+(saved+1);
+let ready=false;
 $('btn').onclick=async()=>{ac=ac||new AudioContext();ac.resume();$('btn').hidden=true;
- if(step===0){step=1;return intro()}
- if($('btn').textContent!=='Mulai'){step=1;return intro()}
- await say('halo');next()};
+ if(!ready&&saved){lv=saved;saved=0;return scene()}
+ if(!ready){ready=true;await intro();$('btn').textContent='Mulai';$('btn').hidden=false;return}
+ ready=false;lv=0;await say('halo');scene()};
 </script></body></html>
